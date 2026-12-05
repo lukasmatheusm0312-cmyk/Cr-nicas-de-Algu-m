@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="Explore as Terras Esquecidas neste RPG medieval de fantasia sombria.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Crônicas das Terras Esquecidas</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">✦</div>
+      <div><div class="eyebrow">UM RPG DE FANTASIA SOMBRIA</div><div class="brand">CRÔNICAS <span>DAS TERRAS ESQUECIDAS</span></div></div>
+      <button class="icon-btn" id="soundless" aria-label="Informações" title="Sobre o jogo">ⓘ</button>
+    </header>
+
+    <main>
+      <section id="home-screen" class="screen active">
+        <div class="hero">
+          <div class="hero-shade"></div>
+          <div class="hero-copy">
+            <p class="eyebrow gold">AS LENDAS NÃO MORRERAM</p>
+            <h1>O mundo<br><em>esqueceu</em> seu nome.</h1>
+            <p class="hero-sub">Mas as antigas forças ainda se lembram.</p>
+            <button class="primary-btn" id="start-btn">✦ &nbsp; COMEÇAR JORNADA</button>
+            <button class="text-btn" id="continue-btn">Continuar campanha</button>
+          </div>
+        </div>
+        <div class="home-lower">
+          <div class="quote">“Quando o último sino tocar, os juramentos antigos despertarão.”</div>
+          <div class="feature-row">
+            <div><b>01</b><span>Explore</span></div><div><b>02</b><span>Lute</span></div><div><b>03</b><span>Descubra</span></div>
+          </div>
+          <p class="tiny muted">Jogo individual • Salvamento automático neste dispositivo</p>
+        </div>
+      </section>
+
+      <section id="create-screen" class="screen">
+        <div class="section-heading"><p class="eyebrow gold">SUA LENDA COMEÇA AQUI</p><h2>Forje seu destino</h2><p>Escolha quem enfrentará a escuridão.</p></div>
+        <label class="field-label" for="hero-name">NOME DO HERÓI</label>
+        <input id="hero-name" class="field" maxlength="18" value="Hiden" placeholder="Nome do personagem">
+        <div class="field-label">ESCOLHA SUA CLASSE</div>
+        <div class="class-grid">
+          <button class="class-card selected" data-class="Guerreiro"><span>⚔</span><b>Guerreiro</b><small>Resistente e poderoso</small></button>
+          <button class="class-card" data-class="Mago"><span>✧</span><b>Mago</b><small>Domina forças arcanas</small></button>
+          <button class="class-card" data-class="Ladino"><span>☠</span><b>Ladino</b><small>Ágil e estratégico</small></button>
+          <button class="class-card" data-class="Paladino"><span>♜</span><b>Paladino</b><small>Defesa e luz sagrada</small></button>
+        </div>
+        <button class="primary-btn full" id="create-btn">CONFIRMAR PERSONAGEM</button>
+        <button class="text-btn" data-go="home-screen">Voltar</button>
+      </section>
+
+      <section id="game-screen" class="screen">
+        <div class="status-panel">
+          <div class="hero-line"><div class="avatar" id="hero-avatar">⚔</div><div class="hero-info"><b id="hero-title">Hiden</b><span id="hero-class">Guerreiro • Nível 1</span></div><button class="small-btn" id="save-btn">SALVAR</button></div>
+          <div class="bars">
+            <div class="bar-label"><span>VIDA</span><span id="hp-text">100 / 100</span></div><div class="bar"><i id="hp-bar" class="hp"></i></div>
+            <div class="bar-label"><span>ENERGIA</span><span id="mp-text">30 / 30</span></div><div class="bar"><i id="mp-bar" class="mp"></i></div>
+            <div class="xp-line"><span>EXP</span><div class="xp-track"><i id="xp-bar"></i></div><span id="xp-text">0 / 30</span></div>
+          </div>
+        </div>
+
+        <div class="location-banner"><div><p class="eyebrow gold">LOCALIZAÇÃO ATUAL</p><h2 id="location-name">Vilarejo de Cinzas</h2></div><span id="location-icon">⌂</span></div>
+        <div class="story-card"><p class="eyebrow">DIÁRIO DE VIAGEM</p><p id="story-text">O vento sopra entre casas abandonadas. Ao longe, uma torre negra corta o horizonte. Alguém deixou marcas recentes na estrada.</p></div>
+
+        <div class="section-title"><span>REGIÕES CONHECIDAS</span><small>ESCOLHA SEU CAMINHO</small></div>
+        <div class="region-list" id="region-list"></div>
+
+        <div class="section-title"><span>PERSONAGEM</span><small>SEUS RECURSOS</small></div>
+        <div class="resource-grid">
+          <div><span>🧪</span><b id="potion-count">2</b><small>Poções</small></div>
+          <div><span>🪙</span><b id="gold-count">15</b><small>Ouro</small></div>
+          <div><span>⚔</span><b id="attack-stat">12</b><small>Ataque</small></div>
+          <div><span>🛡</span><b id="defense-stat">5</b><small>Defesa</small></div>
+        </div>
+        <div class="bottom-actions">
+          <button class="secondary-btn" id="inventory-btn">🎒 Inventário</button>
+          <button class="secondary-btn" id="journal-btn">📜 Diário</button>
+        </div>
+      </section>
+
+      <section id="battle-screen" class="screen">
+        <div class="battle-top"><p class="eyebrow gold">ENCONTRO HOSTIL</p><h2 id="enemy-name">Lobo das Brumas</h2><p id="battle-description">Uma criatura bloqueia seu caminho.</p></div>
+        <div class="battle-stage">
+          <div class="combatant enemy"><div class="creature" id="enemy-icon">🐺</div><b id="enemy-label">Lobo das Brumas</b><div class="bar enemy-bar"><i id="enemy-hp-bar"></i></div><small id="enemy-hp-text">35 / 35</small></div>
+          <div class="versus">VS</div>
+          <div class="combatant player"><div class="creature">🛡️</div><b id="battle-hero-name">Herói</b><div class="bar"><i id="battle-hp-bar" class="hp"></i></div><small id="battle-hp-text">100 / 100</small></div>
+        </div>
+        <div class="battle-log" id="battle-log">A batalha começou. Escolha sua ação.</div>
+        <div class="section-title"><span>SUA VEZ</span><small id="turn-label">TURNO DO HERÓI</small></div>
+        <div class="battle-actions">
+          <button class="action-btn" id="attack-btn"><span>⚔</span><b>Atacar</b><small>Dano físico</small></button>
+          <button class="action-btn" id="skill-btn"><span>✧</span><b id="skill-name">Habilidade</b><small id="skill-cost">Custa energia</small></button>
+          <button class="action-btn" id="potion-btn"><span>🧪</span><b>Poção</b><small>Recupera vida</small></button>
+          <button class="action-btn" id="defend-btn"><span>🛡</span><b>Defender</b><small>Reduz o dano</small></button>
+        </div>
+        <button class="text-btn" id="flee-btn">Tentar fugir</button>
+      </section>
+
+      <section id="inventory-screen" class="screen">
+        <div class="section-heading"><p class="eyebrow gold">PERTENCES</p><h2>Inventário</h2><p>O que você carrega em sua jornada.</p></div>
+        <div id="inventory-content" class="list-card"></div>
+        <button class="secondary-btn full" data-go="game-screen">Voltar ao mundo</button>
+      </section>
+
+      <section id="journal-screen" class="screen">
+        <div class="section-heading"><p class="eyebrow gold">MEMÓRIAS DA JORNADA</p><h2>Diário</h2><p>Seus feitos e descobertas.</p></div>
+        <div id="journal-content" class="list-card"></div>
+        <button class="secondary-btn full" data-go="game-screen">Voltar ao mundo</button>
+      </section>
+
+      <section id="ending-screen" class="screen">
+        <div class="ending-mark">✦</div><p class="eyebrow gold">UMA NOVA LENDA</p><h2 id="ending-title">Vitória!</h2><p id="ending-text">A poeira baixa sobre o campo.</p><button class="primary-btn full" id="ending-return">CONTINUAR</button>
+      </section>
+    </main>
+    <footer><span>✦</span> CRÔNICAS DAS TERRAS ESQUECIDAS <span>✦</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
